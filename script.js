@@ -9,6 +9,7 @@ function setMenuOpen(isOpen) {
     isOpen ? "メニューを閉じる" : "メニューを開く",
   );
   primaryNavigation.classList.toggle("is-open", isOpen);
+  if (!isOpen) menuToggle.focus();
 }
 
 if (menuToggle && primaryNavigation) {
@@ -23,12 +24,39 @@ if (menuToggle && primaryNavigation) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      menuToggle.getAttribute("aria-expanded") === "true"
-    ) {
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+
+    if (event.key === "Escape") {
       setMenuOpen(false);
-      menuToggle.focus();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusableElements = [
+      menuToggle,
+      ...primaryNavigation.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter(
+      (element) =>
+        element.getClientRects().length > 0 &&
+        !element.closest('[inert], [aria-hidden="true"]'),
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (!firstElement || !lastElement) return;
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    } else if (!focusableElements.includes(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? lastElement : firstElement).focus();
     }
   });
 }
