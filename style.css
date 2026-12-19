@@ -177,7 +177,8 @@ section[id] {
   padding-block: clamp(4rem, 8vw, 7rem);
   align-items: center;
   grid-template-columns: 1fr 0.95fr;
-  gap: clamp(2rem, 6vw, 5rem);
+  /* gap: clamp(2rem, 6vw, 5rem); */
+  gap: 2rem;
 }
 .hero-copy {
   position: relative;
