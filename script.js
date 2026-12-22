@@ -1,3 +1,4 @@
+// ハンバーガーメニューの開閉とaria属性
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
 
@@ -11,7 +12,7 @@ function setMenuOpen(isOpen) {
   primaryNavigation.classList.toggle("is-open", isOpen);
   if (!isOpen) menuToggle.focus();
 }
-
+// メニューのクリック処理とaria属性
 if (menuToggle && primaryNavigation) {
   menuToggle.addEventListener("click", () => {
     setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
@@ -22,7 +23,7 @@ if (menuToggle && primaryNavigation) {
       setMenuOpen(false);
     }
   });
-
+  // キーボード操作の処理とaria属性
   document.addEventListener("keydown", (event) => {
     if (menuToggle.getAttribute("aria-expanded") !== "true") return;
 
@@ -32,17 +33,19 @@ if (menuToggle && primaryNavigation) {
     }
 
     if (event.key !== "Tab") return;
-
+    // フォーカス可能な要素を集める
     const focusableElements = [
       menuToggle,
       ...primaryNavigation.querySelectorAll(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       ),
+      // フォーカスできない要素を除外
     ].filter(
       (element) =>
         element.getClientRects().length > 0 &&
         !element.closest('[inert], [aria-hidden="true"]'),
     );
+    // 最初と最後のフォーカス要素を取得し、メニュー外へ移動しないようにする
     const firstElement = focusableElements[0];
     const lastElement = focusableElements[focusableElements.length - 1];
 
@@ -60,21 +63,7 @@ if (menuToggle && primaryNavigation) {
     }
   });
 }
-
-document.querySelectorAll(".faq-question").forEach((button) => {
-  const panelId = button.getAttribute("aria-controls");
-  const panel = panelId ? document.getElementById(panelId) : null;
-  if (!panel) return;
-
-  button.addEventListener("click", () => {
-    const isExpanded = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", String(!isExpanded));
-    panel.setAttribute("aria-hidden", String(isExpanded));
-    panel.inert = isExpanded;
-    panel.classList.toggle("is-open", !isExpanded);
-  });
-});
-
+// フォーム要素を取得
 const consultationForm = document.querySelector("#consultation-form");
 const formFeedback = document.querySelector("#form-feedback");
 
