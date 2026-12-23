@@ -237,11 +237,6 @@ h1 {
   margin: 0;
 }
 .visual-scene {
-  position: relative;
-  display: grid;
-  min-height: 440px;
-  overflow: hidden;
-  place-items: center;
   border-radius: 38% 38% 20% 20%;
   background: #e8eee5;
   & img {
@@ -249,12 +244,6 @@ h1 {
   }
 }
 
-.bear-illustration {
-  position: relative;
-  z-index: 1;
-  width: min(76%, 310px);
-  margin-top: 1.5rem;
-}
 .hero-visual figcaption {
   margin-top: 0.8rem;
   color: var(--color-text-muted);
@@ -291,18 +280,10 @@ h1 {
   gap: clamp(3rem, 8vw, 7rem);
 }
 .about-placeholder {
-  display: flex;
-  min-height: 390px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
   border-radius: 16px;
-  background: #e9e3d6;
-  color: var(--color-text);
-  font-size: 0.85rem;
   & img {
     border-radius: 16px;
+    height: auto;
   }
 }
 .photo-caption {
