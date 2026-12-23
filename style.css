@@ -243,8 +243,12 @@ h1 {
   min-height: 440px;
   overflow: hidden;
   place-items: center;
-  border-radius: 49% 49% 34% 34% / 39% 39% 26% 26%;
+  /* border-radius: 49% 49% 34% 34% / 39% 39% 26% 26%; */
+  border-radius: 38% 38% 20% 20%;
   background: #e8eee5;
+  & img {
+    border-radius: 38% 38% 20% 20%;
+  }
 }
 .sun-shape {
   position: absolute;
@@ -299,7 +303,8 @@ h1 {
 .hero-stamp {
   position: absolute;
   right: 42%;
-  bottom: 12%;
+  /* bottom: 12%; */
+  bottom: 18%;
   display: flex;
   width: 104px;
   height: 104px;
@@ -336,6 +341,9 @@ h1 {
   background: #e9e3d6;
   color: var(--color-text);
   font-size: 0.85rem;
+  & img {
+    border-radius: 16px;
+  }
 }
 .about-sun {
   color: #d9825b;
