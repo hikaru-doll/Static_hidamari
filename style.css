@@ -177,7 +177,6 @@ section[id] {
   padding-block: clamp(4rem, 8vw, 7rem);
   align-items: center;
   grid-template-columns: 1fr 0.95fr;
-  /* gap: clamp(2rem, 6vw, 5rem); */
   gap: 2rem;
 }
 .hero-copy {
@@ -243,56 +242,18 @@ h1 {
   min-height: 440px;
   overflow: hidden;
   place-items: center;
-  /* border-radius: 49% 49% 34% 34% / 39% 39% 26% 26%; */
   border-radius: 38% 38% 20% 20%;
   background: #e8eee5;
   & img {
     border-radius: 38% 38% 20% 20%;
   }
 }
-.sun-shape {
-  position: absolute;
-  top: 11%;
-  right: 12%;
-  width: 92px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f2d89e;
-}
+
 .bear-illustration {
   position: relative;
   z-index: 1;
   width: min(76%, 310px);
   margin-top: 1.5rem;
-}
-.plant {
-  position: absolute;
-  z-index: 2;
-  color: #d9825b;
-}
-.plant-one {
-  top: 30%;
-  left: 13%;
-  font-size: 2rem;
-}
-.plant-two {
-  right: 11%;
-  bottom: 23%;
-  color: #7a9a82;
-  font-size: 2.5rem;
-}
-.visual-label {
-  position: absolute;
-  bottom: 1.25rem;
-  left: 50%;
-  width: max-content;
-  max-width: 90%;
-  padding: 0.25rem 0.8rem;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 80%);
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
 }
 .hero-visual figcaption {
   margin-top: 0.8rem;
@@ -303,7 +264,6 @@ h1 {
 .hero-stamp {
   position: absolute;
   right: 42%;
-  /* bottom: 12%; */
   bottom: 18%;
   display: flex;
   width: 104px;
@@ -344,11 +304,6 @@ h1 {
   & img {
     border-radius: 16px;
   }
-}
-.about-sun {
-  color: #d9825b;
-  font-size: 4rem;
-  line-height: 1;
 }
 .photo-caption {
   margin: 0.8rem 0 0;
