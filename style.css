@@ -39,6 +39,9 @@ input,
 textarea {
   font-family: var(--font-body);
 }
+img {
+  max-width: 100%;
+}
 a {
   color: inherit;
 }
